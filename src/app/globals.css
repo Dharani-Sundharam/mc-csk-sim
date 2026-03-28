@@ -1,26 +1,242 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-primary: #0a0e1a;
+  --bg-secondary: #0f1628;
+  --bg-card: #131929;
+  --bg-panel: #1a2040;
+  --border-subtle: rgba(99, 140, 255, 0.12);
+  --border-glow: rgba(99, 140, 255, 0.35);
+  --accent-blue: #4f8eff;
+  --accent-cyan: #00d4ff;
+  --accent-green: #00e5a0;
+  --accent-amber: #ffb938;
+  --accent-purple: #a855f7;
+  --text-primary: #e8eeff;
+  --text-secondary: #8899cc;
+  --text-muted: #4a5580;
+  --glow-blue: rgba(79, 142, 255, 0.15);
+  --glow-cyan: rgba(0, 212, 255, 0.1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html, body {
+  height: 100%;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-glow);
+  border-radius: 3px;
+}
+
+/* Glassmorphism card */
+.glass-card {
+  background: rgba(19, 25, 41, 0.7);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Neon glow text */
+.glow-text {
+  text-shadow: 0 0 20px var(--accent-blue), 0 0 40px rgba(79, 142, 255, 0.3);
+}
+
+/* Animated gradient border */
+@keyframes borderGlow {
+  0% { border-color: rgba(79, 142, 255, 0.3); }
+  50% { border-color: rgba(0, 212, 255, 0.6); }
+  100% { border-color: rgba(79, 142, 255, 0.3); }
+}
+
+/* Slider styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: var(--bg-panel);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent-blue);
+  box-shadow: 0 0 8px var(--accent-blue), 0 0 16px rgba(79, 142, 255, 0.4);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 12px var(--accent-blue), 0 0 24px rgba(79, 142, 255, 0.6);
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, var(--accent-blue) 0%, var(--accent-blue) var(--progress, 0%), var(--bg-panel) var(--progress, 0%));
+  border-radius: 2px;
+}
+
+/* Canvas container glow effect */
+.canvas-glow {
+  box-shadow: 0 0 40px rgba(79, 142, 255, 0.08), inset 0 0 60px rgba(0, 0, 0, 0.4);
+}
+
+/* Pulse animation for TX */
+@keyframes txPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.05); }
+}
+
+/* Floating particle animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+/* Badge styling */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.5px;
+}
+
+.badge-blue {
+  background: rgba(79, 142, 255, 0.15);
+  color: var(--accent-blue);
+  border: 1px solid rgba(79, 142, 255, 0.3);
+}
+
+.badge-green {
+  background: rgba(0, 229, 160, 0.12);
+  color: var(--accent-green);
+  border: 1px solid rgba(0, 229, 160, 0.25);
+}
+
+.badge-amber {
+  background: rgba(255, 185, 56, 0.12);
+  color: var(--accent-amber);
+  border: 1px solid rgba(255, 185, 56, 0.25);
+}
+
+/* Stat card */
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 12px 16px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+  border-color: var(--border-glow);
+  box-shadow: 0 0 20px var(--glow-blue);
+}
+
+/* Button */
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 15px rgba(79, 142, 255, 0.3);
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(79, 142, 255, 0.5);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--border-glow);
+  border-radius: 8px;
+  color: var(--accent-blue);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--glow-blue);
+  box-shadow: 0 0 15px var(--glow-blue);
+}
+
+/* Separator line */
+.separator {
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* Background grid pattern */
+.bg-grid {
+  background-image: linear-gradient(rgba(79, 142, 255, 0.04) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(79, 142, 255, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Legend dot */
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Tooltip */
+.tooltip-trigger:hover .tooltip-content {
+  opacity: 1;
+  visibility: visible;
+}
+
+.tooltip-content {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease;
 }
