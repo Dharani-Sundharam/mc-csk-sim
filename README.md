@@ -20,10 +20,18 @@
 
   <!-- Tech Stack Built With Section -->
   <p>
-    * [![Next.js][Next.js]][Next-url]
-    * [![React][React.js]][React-url]
-    * [![Tailwind CSS][Tailwind.js]][Tailwind-url]
-    * [![TypeScript][TypeScript.js]][TypeScript-url]
+    <a href="https://nextjs.org/">
+      <img src="https://img.shields.io/badge/next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js" />
+    </a>
+    <a href="https://reactjs.org/">
+      <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
+    </a>
+    <a href="https://tailwindcss.com/">
+      <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS" />
+    </a>
+    <a href="https://www.typescriptlang.org/">
+      <img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+    </a>
   </p>
 
 </div>
